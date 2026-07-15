@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#e9e6df;font-family:'Manrope',system-ui,sans-serif}
+  a{color:inherit}
+  .dv-turn{padding:44px 48px 40px;scroll-margin-top:16px}
+  .dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 26px}
+  .dv-tid{font:700 10px 'JetBrains Mono',monospace;padding:4px 8px;background:#1a1626;color:#fff;border-radius:5px;text-decoration:none}
+  .dv-tname{font:600 13px/1.3 'Manrope',sans-serif;color:#1a1626}
+  .dv-opts{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+  .dv-opt{flex:none;display:flex;flex-direction:column;gap:11px;scroll-margin-top:16px}
+  .dv-oid{font:700 10.5px 'JetBrains Mono',monospace;padding:3px 8px;background:rgba(0,0,0,.09);color:#1a1626;border-radius:6px;text-decoration:none}
+  .dv-olabel{display:flex;align-items:baseline;gap:9px;font:500 11.5px/1.3 'Manrope',sans-serif;color:rgba(0,0,0,.5)}
+  .dv-card{width:1280px;max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.09);border-radius:16px;box-shadow:0 22px 60px -30px rgba(0,0,0,.35);overflow:hidden}
+  .dv-opt:target .dv-oid{background:#ff6b35;color:#fff}
+  .dv-next{margin:26px 0 0;font:12px/1.6 'Manrope',sans-serif;color:rgba(0,0,0,.5)}
+  @keyframes vanBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+  @keyframes vanDrive{0%{transform:translateX(0)}50%{transform:translateX(26px)}100%{transform:translateX(0)}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+  @keyframes dash{to{stroke-dashoffset:-40}}
+  .van-bob{animation:vanBob 3.4s ease-in-out infinite;transform-origin:center bottom}
+  .van-drive{animation:vanDrive 3.8s ease-in-out infinite}
+  .floaty{animation:floaty 6s ease-in-out infinite}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .lift{transition:transform .25s ease,box-shadow .25s ease}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t1">
+  <div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">BaiBuy landing — 3 directions · working RU/EN/KZ toggle + live price compare</span></div>
+  <div class="dv-opts">
+
+    <!-- ============ 1a — CLEAN / TRUSTWORTHY ============ -->
+    <div class="dv-opt" id="1a">
+      <div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Clean & trustworthy — light, structured, procurement-friendly</div>
+      <div class="dv-card">
+        <div style="background:#f7f5f2;color:#1a1626">
+
+          <!-- nav -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 44px;border-bottom:1px solid rgba(26,22,38,.07)">
+            <div style="display:flex;align-items:center;gap:10px">
+              <svg width="36" height="27" viewBox="0 0 60 46"><rect x="4" y="14" width="38" height="20" rx="6" fill="#ff6b35"/><path d="M42 18 h8 a6 6 0 0 1 6 6 v10 h-14 z" fill="#ff8555"/><rect x="10" y="18" width="16" height="9" rx="3" fill="#fff"/><circle cx="18" cy="38" r="6" fill="#241f52"/><circle cx="18" cy="38" r="2" fill="#fff"/><circle cx="46" cy="38" r="6" fill="#241f52"/><circle cx="46" cy="38" r="2" fill="#fff"/></svg>
+              <span style="font-weight:800;font-size:20px;letter-spacing:-.02em">BaiBuy</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:28px;font-size:14px;font-weight:500;color:#4a4658">
+              <span>{{ t.navHow }}</span><span>{{ t.navCompare }}</span><span>{{ t.navPricing }}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px">
+              <div style="display:flex;gap:5px">
+                <sc-for list="{{ langs }}" as="lg" hint-placeholder-count="3"><button style="{{ lg.style }}" onClick="{{ lg.onClick }}">{{ lg.label }}</button></sc-for>
+              </div>
+              <span style="font-size:14px;font-weight:600">{{ t.navLogin }}</span>
+              <button style-hover="filter:brightness(1.08)" style="background:#241f52;color:#fff;border:none;padding:10px 18px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;transition:filter .2s">{{ t.navCta }}</button>
+            </div>
+          </div>
+
+          <!-- hero -->
+          <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 44px 56px;max-width:1180px;margin:0 auto">
+            <div>
+              <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,107,53,.12);color:#c2410c;padding:7px 13px;border-radius:100px;font-size:12.5px;font-weight:700;margin-bottom:22px"><span style="width:6px;height:6px;border-radius:50%;background:#ff6b35"></span>{{ t.eyebrow }}</div>
+              <h1 style="font-size:50px;line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0 0 18px">{{ t.hero1Title }}</h1>
+              <p style="font-size:18px;line-height:1.55;color:#4a4658;margin:0 0 28px;max-width:460px">{{ t.hero1Sub }}</p>
+              <div style="display:flex;background:#fff;border:1px solid rgba(26,22,38,.12);border-radius:13px;padding:7px 7px 7px 18px;box-shadow:0 10px 30px -18px rgba(26,22,38,.35);max-width:470px">
+                <input placeholder="{{ t.searchPlaceholder }}" style="flex:1;border:none;outline:none;font-size:15px;font-family:inherit;background:transparent;color:#1a1626"/>
+                <button style-hover="filter:brightness(1.08)" style="background:#ff6b35;color:#fff;border:none;padding:12px 22px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;transition:filter .2s;white-space:nowrap">{{ t.searchBtn }}</button>
+              </div>
+              <div style="display:flex;gap:26px;margin-top:26px;font-size:13px;color:#6a6678;font-weight:600">
+                <span>✓ Kaspi · Technodom · Mechta</span><span>✓ {{ t.refLabel }}</span>
+              </div>
+            </div>
+            <div style="position:relative">
+              <div style="position:absolute;top:-26px;right:8px;z-index:2"><svg width="150" height="110" viewBox="0 0 150 110" class="van-bob"><ellipse cx="70" cy="98" rx="52" ry="6" fill="rgba(0,0,0,.08)"/><rect x="10" y="34" width="86" height="42" rx="12" fill="#ff6b35"/><path d="M96 44 h20 a10 10 0 0 1 10 10 v22 h-30 z" fill="#ff8555"/><rect x="10" y="34" width="86" height="10" rx="6" fill="#ff9068"/><rect x="22" y="46" width="40" height="20" rx="7" fill="#fff"/><circle cx="36" cy="56" r="3" fill="#241f52"/><circle cx="50" cy="56" r="3" fill="#241f52"/><rect x="102" y="50" width="18" height="14" rx="5" fill="#cfe3ff"/><circle cx="124" cy="70" r="3.5" fill="#ffe08a"/><circle cx="38" cy="80" r="11" fill="#241f52"/><circle cx="38" cy="80" r="4" fill="#fff"/><circle cx="104" cy="80" r="11" fill="#241f52"/><circle cx="104" cy="80" r="4" fill="#fff"/></svg></div>
+              <div style="background:#fff;border:1px solid rgba(26,22,38,.1);border-radius:18px;padding:22px;box-shadow:0 30px 70px -40px rgba(26,22,38,.5);margin-top:34px">
+                <div style="font-size:13px;font-weight:700;color:#6a6678;margin-bottom:4px">{{ selName }}</div>
+                <div style="font-size:12px;color:#9a96a6;margin-bottom:16px">{{ t.compareSub }}</div>
+                <sc-for list="{{ listings }}" as="row" hint-placeholder-count="4">
+                  <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+                    <div style="width:82px;font-size:13px;font-weight:600">{{ row.store }}</div>
+                    <div style="flex:1;height:26px;background:#f2efe9;border-radius:7px;overflow:hidden"><div style="height:100%;width:{{ row.barPct }}%;background:#eadfd2;border-radius:7px"></div></div>
+                    <div style="width:96px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:#1a1626">{{ row.priceStr }}</div>
+                  </div>
+                </sc-for>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(26,22,38,.15)">
+                  <span style="font-size:12.5px;font-weight:700;color:#c2410c">{{ t.refLabel }}</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700">{{ refStr }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- how it works -->
+          <div class="reveal" style="padding:56px 44px;max-width:1180px;margin:0 auto">
+            <h2 style="font-size:32px;font-weight:800;letter-spacing:-.02em;text-align:center;margin:0 0 40px">{{ t.howTitle }}</h2>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+              <div style="background:#fff;border:1px solid rgba(26,22,38,.08);border-radius:16px;padding:28px">
+                <div style="width:40px;height:40px;border-radius:11px;background:#241f52;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:16px">1</div>
+                <div style="font-size:18px;font-weight:700;margin-bottom:8px">{{ t.s1t }}</div>
+                <div style="font-size:14.5px;line-height:1.55;color:#6a6678">{{ t.s1d }}</div>
+              </div>
+              <div style="background:#fff;border:1px solid rgba(26,22,38,.08);border-radius:16px;padding:28px">
+                <div style="width:40px;height:40px;border-radius:11px;background:#241f52;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:16px">2</div>
+                <div style="font-size:18px;font-weight:700;margin-bottom:8px">{{ t.s2t }}</div>
+                <div style="font-size:14.5px;line-height:1.55;color:#6a6678">{{ t.s2d }}</div>
+              </div>
+              <div style="background:#fff;border:1px solid rgba(26,22,38,.08);border-radius:16px;padding:28px">
+                <div style="width:40px;height:40px;border-radius:11px;background:#ff6b35;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:16px">3</div>
+                <div style="font-size:18px;font-weight:700;margin-bottom:8px">{{ t.s3t }}</div>
+                <div style="font-size:14.5px;line-height:1.55;color:#6a6678">{{ t.s3d }}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- interactive compare -->
+          <div class="reveal" style="padding:12px 44px 60px;max-width:1180px;margin:0 auto">
+            <div style="background:#fff;border:1px solid rgba(26,22,38,.08);border-radius:20px;padding:36px 40px">
+              <h2 style="font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px">{{ t.compareTitle }}</h2>
+              <p style="font-size:15px;color:#6a6678;margin:0 0 22px">{{ t.compareSub }}</p>
+              <div style="display:flex;gap:10px;margin-bottom:26px;flex-wrap:wrap">
+                <sc-for list="{{ chips }}" as="c" hint-placeholder-count="3"><button style="{{ c.style }}" onClick="{{ c.onClick }}">{{ c.label }}</button></sc-for>
+              </div>
+              <sc-for list="{{ listings }}" as="row" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:16px;padding:12px 16px;border-radius:12px;margin-bottom:8px;background:{{ row.rowBg }};border:1px solid {{ row.rowBorder }}">
+                  <div style="width:120px;font-weight:700;font-size:15px">{{ row.store }}</div>
+                  <div style="flex:1;height:30px;background:#f2efe9;border-radius:8px;overflow:hidden"><div style="height:100%;width:{{ row.barPct }}%;background:{{ row.barColor }};border-radius:8px;transition:width .5s ease"></div></div>
+                  <div style="width:60px;font-size:12px;font-weight:700;color:#16a34a">{{ row.tag }}</div>
+                  <div style="width:120px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700">{{ row.priceStr }}</div>
+                </div>
+              </sc-for>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding:16px 18px;border-radius:12px;background:rgba(255,107,53,.08)">
+                <span style="font-weight:700;color:#c2410c;font-size:14px">{{ t.refLabel }} · {{ selName }}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:17px">{{ refStr }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- pricing -->
+          <div class="reveal" style="padding:12px 44px 64px;max-width:1180px;margin:0 auto">
+            <h2 style="font-size:32px;font-weight:800;letter-spacing:-.02em;text-align:center;margin:0 0 8px">{{ t.pricingTitle }}</h2>
+            <p style="text-align:center;color:#6a6678;font-size:15px;margin:0 0 40px">{{ t.pricingSub }}</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start">
+              <div class="lift" style-hover="transform:translateY(-6px);box-shadow:0 24px 50px -30px rgba(26,22,38,.4)" style="background:#fff;border:1px solid rgba(26,22,38,.1);border-radius:18px;padding:30px">
+                <div style="font-weight:700;font-size:17px;margin-bottom:2px">{{ t.planFreeName }}</div>
+                <div style="font-size:13px;color:#9a96a6;margin-bottom:16px">{{ t.planFreeD }}</div>
+                <div style="font-size:34px;font-weight:800;margin-bottom:20px">{{ t.planFreePrice }}</div>
+                <div style="font-size:14px;color:#4a4658;line-height:2.1;margin-bottom:22px">✓ {{ t.featF1 }}<br>✓ {{ t.featF2 }}<br>✓ {{ t.featF3 }}</div>
+                <button style-hover="background:#eee" style="width:100%;background:#f2efe9;border:none;padding:12px;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s">{{ t.choose }}</button>
+              </div>
+              <div class="lift" style-hover="transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(36,31,82,.6)" style="background:#241f52;color:#fff;border-radius:18px;padding:30px;position:relative;box-shadow:0 24px 50px -30px rgba(36,31,82,.5)">
+                <div style="position:absolute;top:-11px;right:24px;background:#ff6b35;color:#fff;font-size:11px;font-weight:800;padding:5px 11px;border-radius:100px">{{ t.popular }}</div>
+                <div style="font-weight:700;font-size:17px;margin-bottom:2px">{{ t.planProName }}</div>
+                <div style="font-size:13px;color:#b8b4d0;margin-bottom:16px">{{ t.planProD }}</div>
+                <div style="font-size:34px;font-weight:800;margin-bottom:20px">{{ t.planProPrice }}<span style="font-size:15px;font-weight:500;color:#b8b4d0">{{ t.mo }}</span></div>
+                <div style="font-size:14px;color:#e2e0ee;line-height:2.1;margin-bottom:22px">✓ {{ t.featP1 }}<br>✓ {{ t.featP2 }}<br>✓ {{ t.featP3 }}</div>
+                <button style-hover="filter:brightness(1.08)" style="width:100%;background:#ff6b35;border:none;color:#fff;padding:12px;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit;transition:filter .2s">{{ t.choose }}</button>
+              </div>
+              <div class="lift" style-hover="transform:translateY(-6px);box-shadow:0 24px 50px -30px rgba(26,22,38,.4)" style="background:#fff;border:1px solid rgba(26,22,38,.1);border-radius:18px;padding:30px">
+                <div style="font-weight:700;font-size:17px;margin-bottom:2px">{{ t.planEntName }}</div>
+                <div style="font-size:13px;color:#9a96a6;margin-bottom:16px">{{ t.planEntD }}</div>
+                <div style="font-size:34px;font-weight:800;margin-bottom:20px">{{ t.planEntPrice }}</div>
+                <div style="font-size:14px;color:#4a4658;line-height:2.1;margin-bottom:22px">✓ {{ t.featE1 }}<br>✓ {{ t.featE2 }}<br>✓ {{ t.featE3 }}</div>
+                <button style-hover="background:#eee" style="width:100%;background:#f2efe9;border:none;padding:12px;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s">{{ t.choose }}</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div style="padding:0 44px 64px;max-width:1180px;margin:0 auto">
+            <div style="background:#241f52;border-radius:24px;padding:56px;text-align:center;position:relative;overflow:hidden">
+              <div style="position:absolute;top:20px;left:40px" class="floaty"><svg width="90" height="66" viewBox="0 0 150 110" style="opacity:.9"><rect x="10" y="34" width="86" height="42" rx="12" fill="#ff6b35"/><path d="M96 44 h20 a10 10 0 0 1 10 10 v22 h-30 z" fill="#ff8555"/><rect x="22" y="46" width="40" height="20" rx="7" fill="#fff"/><circle cx="36" cy="56" r="3" fill="#241f52"/><circle cx="50" cy="56" r="3" fill="#241f52"/><circle cx="38" cy="80" r="11" fill="#1a1626"/><circle cx="104" cy="80" r="11" fill="#1a1626"/></svg></div>
+              <h2 style="font-size:36px;font-weight:800;color:#fff;letter-spacing:-.02em;margin:0 0 12px">{{ t.ctaTitle }}</h2>
+              <p style="font-size:17px;color:#c8c4de;margin:0 0 28px">{{ t.ctaSub }}</p>
+              <button style-hover="filter:brightness(1.08)" style="background:#ff6b35;color:#fff;border:none;padding:15px 34px;border-radius:11px;font-weight:800;font-size:16px;cursor:pointer;transition:filter .2s">{{ t.ctaBtn }}</button>
+            </div>
+          </div>
+
+          <!-- footer -->
+          <div style="border-top:1px solid rgba(26,22,38,.08);padding:40px 44px;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px">
+            <div>
+              <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px"><svg width="30" height="23" viewBox="0 0 60 46"><rect x="4" y="14" width="38" height="20" rx="6" fill="#ff6b35"/><path d="M42 18 h8 a6 6 0 0 1 6 6 v10 h-14 z" fill="#ff8555"/><rect x="10" y="18" width="16" height="9" rx="3" fill="#fff"/><circle cx="18" cy="38" r="6" fill="#241f52"/><circle cx="46" cy="38" r="6" fill="#241f52"/></svg><span style="font-weight:800;font-size:17px">BaiBuy</span></div>
+              <p style="font-size:13px;color:#6a6678;line-height:1.6;max-width:240px">{{ t.footTagline }}</p>
+            </div>
+            <div><div style="font-weight:700;font-size:13px;margin-bottom:12px">{{ t.footProduct }}</div><div style="font-size:13px;color:#6a6678;line-height:2.2">{{ t.navHow }}<br>{{ t.navCompare }}<br>{{ t.navPricing }}</div></div>
+            <div><div style="font-weight:700;font-size:13px;margin-bottom:12px">{{ t.footCompany }}</div><div style="font-size:13px;color:#6a6678;line-height:2.2">About<br>Blog<br>Careers</div></div>
+            <div><div style="font-weight:700;font-size:13px;margin-bottom:12px">{{ t.footLegal }}</div><div style="font-size:13px;color:#6a6678;line-height:2.2">Privacy<br>Terms</div></div>
+          </div>
+          <div style="text-align:center;padding:0 0 30px;font-size:12px;color:#9a96a6">{{ t.copyright }}</div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 1b — PLAYFUL / CONVERSATIONAL ============ -->
+    <div class="dv-opt" id="1b">
+      <div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Playful & conversational — orange-forward, animated van, chat hero</div>
+      <div class="dv-card">
+        <div style="background:#fff7f0;color:#2a1e17;font-family:'Space Grotesk',sans-serif">
+
+          <!-- nav -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 44px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <svg width="36" height="27" viewBox="0 0 60 46"><rect x="4" y="14" width="38" height="20" rx="6" fill="#ff6b35"/><path d="M42 18 h8 a6 6 0 0 1 6 6 v10 h-14 z" fill="#ff8555"/><rect x="10" y="18" width="16" height="9" rx="3" fill="#fff"/><circle cx="18" cy="38" r="6" fill="#3a2317"/><circle cx="18" cy="38" r="2" fill="#fff"/><circle cx="46" cy="38" r="6" fill="#3a2317"/><circle cx="46" cy="38" r="2" fill="#fff"/></svg>
+              <span style="font-weight:700;font-size:20px;letter-spacing:-.02em">BaiBuy</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500;color:#7a5c48">
+              <span>{{ t.navHow }}</span><span>{{ t.navCompare }}</span><span>{{ t.navPricing }}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px">
+              <div style="display:flex;gap:5px"><sc-for list="{{ langs }}" as="lg" hint-placeholder-count="3"><button style="{{ lg.style }}" onClick="{{ lg.onClick }}">{{ lg.label }}</button></sc-for></div>
+              <button style-hover="filter:brightness(1.06)" style="background:#2a1e17;color:#fff;border:none;padding:11px 20px;border-radius:100px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;transition:filter .2s">{{ t.navCta }}</button>
+            </div>
+          </div>
+
+          <!-- hero centered -->
+          <div style="text-align:center;padding:56px 44px 40px;position:relative;overflow:hidden">
+            <div style="position:absolute;top:60px;left:60px;width:120px;height:120px;background:rgba(255,107,53,.14);border-radius:50%" class="floaty"></div>
+            <div style="position:absolute;top:140px;right:80px;width:80px;height:80px;background:rgba(36,31,82,.08);border-radius:50%" class="floaty"></div>
+            <div style="display:inline-block;background:#ffe3d3;color:#c2410c;padding:8px 16px;border-radius:100px;font-size:13px;font-weight:700;margin-bottom:26px;position:relative">{{ t.eyebrow }}</div>
+            <h1 style="font-size:58px;line-height:1.02;letter-spacing:-.03em;font-weight:700;margin:0 auto 20px;max-width:760px;position:relative">{{ t.hero2Title }}</h1>
+            <p style="font-size:19px;color:#7a5c48;margin:0 auto 34px;max-width:520px;position:relative">{{ t.hero2Sub }}</p>
+
+            <!-- van on a road -->
+            <div style="position:relative;max-width:640px;margin:0 auto 6px;height:130px">
+              <div class="van-drive" style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%)"><svg width="170" height="124" viewBox="0 0 150 110" class="van-bob"><ellipse cx="70" cy="98" rx="52" ry="6" fill="rgba(0,0,0,.08)"/><rect x="10" y="34" width="86" height="42" rx="12" fill="#ff6b35"/><path d="M96 44 h20 a10 10 0 0 1 10 10 v22 h-30 z" fill="#ff8555"/><rect x="10" y="34" width="86" height="10" rx="6" fill="#ff9068"/><rect x="22" y="46" width="40" height="20" rx="7" fill="#fff"/><circle cx="36" cy="56" r="3.5" fill="#3a2317"/><circle cx="50" cy="56" r="3.5" fill="#3a2317"/><path d="M38 62 q5 4 10 0" stroke="#3a2317" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="102" y="50" width="18" height="14" rx="5" fill="#cfe3ff"/><circle cx="124" cy="70" r="3.5" fill="#ffe08a"/><circle cx="38" cy="80" r="11" fill="#3a2317"/><circle cx="38" cy="80" r="4" fill="#fff"/><circle cx="104" cy="80" r="11" fill="#3a2317"/><circle cx="104" cy="80" r="4" fill="#fff"/></svg></div>
+              <svg width="100%" height="20" style="position:absolute;bottom:12px;left:0" viewBox="0 0 640 20" preserveAspectRatio="none"><line x1="0" y1="10" x2="640" y2="10" stroke="#e6b89c" stroke-width="4" stroke-dasharray="18 14" stroke-linecap="round" style="animation:dash 1.2s linear infinite"/></svg>
+            </div>
+
+            <!-- chat search bubble -->
+            <div style="max-width:520px;margin:0 auto;background:#fff;border-radius:22px;padding:8px 8px 8px 22px;box-shadow:0 24px 50px -28px rgba(122,60,20,.5);display:flex;align-items:center;gap:12px;position:relative">
+              <span style="font-size:20px">💬</span>
+              <input placeholder="{{ t.searchPlaceholder }}" style="flex:1;border:none;outline:none;font-size:15px;font-family:inherit;background:transparent"/>
+              <button style-hover="filter:brightness(1.06)" style="background:#ff6b35;color:#fff;border:none;padding:14px 24px;border-radius:16px;font-weight:700;cursor:pointer;font-family:inherit;transition:filter .2s">{{ t.searchBtn }}</button>
+            </div>
+          </div>
+
+          <!-- how it works: road steps -->
+          <div class="reveal" style="padding:48px 44px;max-width:1120px;margin:0 auto">
+            <h2 style="font-size:34px;font-weight:700;text-align:center;letter-spacing:-.02em;margin:0 0 40px">{{ t.howTitle }}</h2>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+              <div style="background:#fff;border-radius:22px;padding:30px;text-align:center;border:2px solid #ffe3d3">
+                <div style="font-size:34px;margin-bottom:12px">📝</div>
+                <div style="font-size:19px;font-weight:700;margin-bottom:8px">{{ t.s1t }}</div>
+                <div style="font-size:14.5px;color:#7a5c48;line-height:1.55">{{ t.s1d }}</div>
+              </div>
+              <div style="background:#fff;border-radius:22px;padding:30px;text-align:center;border:2px solid #ffe3d3">
+                <div style="font-size:34px;margin-bottom:12px">⚡</div>
+                <div style="font-size:19px;font-weight:700;margin-bottom:8px">{{ t.s2t }}</div>
+                <div style="font-size:14.5px;color:#7a5c48;line-height:1.55">{{ t.s2d }}</div>
+              </div>
+              <div style="background:#ff6b35;color:#fff;border-radius:22px;padding:30px;text-align:center">
+                <div style="font-size:34px;margin-bottom:12px">🎉</div>
+                <div style="font-size:19px;font-weight:700;margin-bottom:8px">{{ t.s3t }}</div>
+                <div style="font-size:14.5px;color:#ffe3d3;line-height:1.55">{{ t.s3d }}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- compare -->
+          <div class="reveal" style="padding:12px 44px 56px;max-width:1120px;margin:0 auto">
+            <div style="background:#fff;border-radius:26px;padding:38px;box-shadow:0 30px 60px -40px rgba(122,60,20,.5)">
+              <h2 style="font-size:28px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px">{{ t.compareTitle }}</h2>
+              <p style="font-size:15px;color:#7a5c48;margin:0 0 22px">{{ t.compareSub }}</p>
+              <div style="display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="3"><button style="{{ c.stylePill }}" onClick="{{ c.onClick }}">{{ c.label }}</button></sc-for></div>
+              <sc-for list="{{ listings }}" as="row" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:16px;margin-bottom:10px;background:{{ row.rowBgWarm }};border:2px solid {{ row.rowBorderWarm }}">
+                  <div style="width:120px;font-weight:700;font-size:15px">{{ row.store }}</div>
+                  <div style="flex:1;height:28px;background:#ffeee2;border-radius:100px;overflow:hidden"><div style="height:100%;width:{{ row.barPct }}%;background:{{ row.barColor }};border-radius:100px;transition:width .5s ease"></div></div>
+                  <div style="width:120px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700">{{ row.priceStr }}</div>
+                </div>
+              </sc-for>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:16px 20px;border-radius:16px;background:#2a1e17;color:#fff">
+                <span style="font-weight:700;font-size:14px">{{ t.refLabel }} · {{ selName }}</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:17px">{{ refStr }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- pricing pills -->
+          <div class="reveal" style="padding:12px 44px 60px;max-width:1120px;margin:0 auto">
+            <h2 style="font-size:34px;font-weight:700;text-align:center;letter-spacing:-.02em;margin:0 0 8px">{{ t.pricingTitle }}</h2>
+            <p style="text-align:center;color:#7a5c48;font-size:15px;margin:0 0 38px">{{ t.pricingSub }}</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch">
+              <div class="lift" style-hover="transform:translateY(-6px)" style="background:#fff;border-radius:24px;padding:30px;border:2px solid #ffe3d3">
+                <div style="font-weight:700;font-size:17px">{{ t.planFreeName }}</div>
+                <div style="font-size:13px;color:#a88c78;margin-bottom:16px">{{ t.planFreeD }}</div>
+                <div style="font-size:36px;font-weight:700;margin-bottom:20px">{{ t.planFreePrice }}</div>
+                <div style="font-size:14px;color:#5a4638;line-height:2.1">✓ {{ t.featF1 }}<br>✓ {{ t.featF2 }}<br>✓ {{ t.featF3 }}</div>
+              </div>
+              <div class="lift" style-hover="transform:translateY(-6px)" style="background:#ff6b35;color:#fff;border-radius:24px;padding:30px;position:relative">
+                <div style="position:absolute;top:-11px;right:24px;background:#2a1e17;color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:100px">{{ t.popular }}</div>
+                <div style="font-weight:700;font-size:17px">{{ t.planProName }}</div>
+                <div style="font-size:13px;color:#ffe3d3;margin-bottom:16px">{{ t.planProD }}</div>
+                <div style="font-size:36px;font-weight:700;margin-bottom:20px">{{ t.planProPrice }}<span style="font-size:15px;font-weight:400">{{ t.mo }}</span></div>
+                <div style="font-size:14px;color:#fff;line-height:2.1">✓ {{ t.featP1 }}<br>✓ {{ t.featP2 }}<br>✓ {{ t.featP3 }}</div>
+              </div>
+              <div class="lift" style-hover="transform:translateY(-6px)" style="background:#fff;border-radius:24px;padding:30px;border:2px solid #ffe3d3">
+                <div style="font-weight:700;font-size:17px">{{ t.planEntName }}</div>
+                <div style="font-size:13px;color:#a88c78;margin-bottom:16px">{{ t.planEntD }}</div>
+                <div style="font-size:36px;font-weight:700;margin-bottom:20px">{{ t.planEntPrice }}</div>
+                <div style="font-size:14px;color:#5a4638;line-height:2.1">✓ {{ t.featE1 }}<br>✓ {{ t.featE2 }}<br>✓ {{ t.featE3 }}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div style="padding:0 44px 60px;max-width:1120px;margin:0 auto">
+            <div style="background:#2a1e17;border-radius:30px;padding:56px;text-align:center">
+              <h2 style="font-size:38px;font-weight:700;color:#fff;letter-spacing:-.02em;margin:0 0 12px">{{ t.ctaTitle }}</h2>
+              <p style="font-size:17px;color:#d8c4b6;margin:0 0 28px">{{ t.ctaSub }}</p>
+              <button style-hover="filter:brightness(1.06)" style="background:#ff6b35;color:#fff;border:none;padding:16px 38px;border-radius:100px;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit;transition:filter .2s">{{ t.ctaBtn }}</button>
+            </div>
+          </div>
+
+          <!-- footer -->
+          <div style="padding:36px 44px;max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffe3d3">
+            <div style="display:flex;align-items:center;gap:9px"><svg width="30" height="23" viewBox="0 0 60 46"><rect x="4" y="14" width="38" height="20" rx="6" fill="#ff6b35"/><path d="M42 18 h8 a6 6 0 0 1 6 6 v10 h-14 z" fill="#ff8555"/><circle cx="18" cy="38" r="6" fill="#3a2317"/><circle cx="46" cy="38" r="6" fill="#3a2317"/></svg><span style="font-weight:700;font-size:16px">BaiBuy</span></div>
+            <div style="font-size:13px;color:#a88c78">{{ t.copyright }}</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 1c — DARK / DATA / PROCUREMENT ============ -->
+    <div class="dv-opt" id="1c">
+      <div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Dark data-room — procurement dashboard, government-reference forward</div>
+      <div class="dv-card">
+        <div style="background:#161335;color:#eceaf6;font-family:'Space Grotesk',sans-serif">
+
+          <!-- nav -->
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 44px;border-bottom:1px solid rgba(255,255,255,.08)">
+            <div style="display:flex;align-items:center;gap:10px">
+              <svg width="36" height="27" viewBox="0 0 60 46"><rect x="4" y="14" width="38" height="20" rx="6" fill="#ff6b35"/><path d="M42 18 h8 a6 6 0 0 1 6 6 v10 h-14 z" fill="#ff8555"/><rect x="10" y="18" width="16" height="9" rx="3" fill="#fff"/><circle cx="18" cy="38" r="6" fill="#161335"/><circle cx="18" cy="38" r="2" fill="#fff"/><circle cx="46" cy="38" r="6" fill="#161335"/><circle cx="46" cy="38" r="2" fill="#fff"/></svg>
+              <span style="font-weight:700;font-size:20px;letter-spacing:-.02em">BaiBuy</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500;color:#9d97c4">
+              <span>{{ t.navHow }}</span><span>{{ t.navCompare }}</span><span>{{ t.navPricing }}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px">
+              <div style="display:flex;gap:5px"><sc-for list="{{ langs }}" as="lg" hint-placeholder-count="3"><button style="{{ lg.style }}" onClick="{{ lg.onClick }}">{{ lg.label }}</button></sc-for></div>
+              <button style-hover="filter:brightness(1.1)" style="background:#ff6b35;color:#fff;border:none;padding:11px 20px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;transition:filter .2s">{{ t.navCta }}</button>
+            </div>
+          </div>
+
+          <!-- hero split with dashboard -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:60px 44px;max-width:1180px;margin:0 auto;position:relative">
+            <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:38px 38px;pointer-events:none"></div>
+            <div style="position:relative">
+              <div style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,107,53,.4);color:#ff9068;padding:7px 13px;border-radius:100px;font-size:12.5px;font-weight:700;margin-bottom:22px"><span style="width:6px;height:6px;border-radius:50%;background:#ff6b35"></span>{{ t.eyebrow }}</div>
+              <h1 style="font-size:48px;line-height:1.06;letter-spacing:-.03em;font-weight:700;margin:0 0 18px">{{ t.hero3Title }}</h1>
+              <p style="font-size:17px;line-height:1.6;color:#b4afd6;margin:0 0 28px;max-width:440px">{{ t.hero3Sub }}</p>
+              <div style="display:flex;gap:12px">
+                <button style-hover="filter:brightness(1.1)" style="background:#ff6b35;color:#fff;border:none;padding:14px 26px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;transition:filter .2s">{{ t.ctaPrimary }}</button>
+                <button style-hover="background:rgba(255,255,255,.06)" style="background:transparent;color:#eceaf6;border:1px solid rgba(255,255,255,.2);padding:14px 26px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;transition:background .2s">{{ t.ctaSecondary }}</button>
+              </div>
+              <div style="position:absolute;bottom:-40px;left:0" class="floaty"><svg width="94" height="68" viewBox="0 0 150 110"><rect x="10" y="34" width="86" height="42" rx="12" fill="#ff6b35"/><path d="M96 44 h20 a10 10 0 0 1 10 10 v22 h-30 z" fill="#ff8555"/><rect x="22" y="46" width="40" height="20" rx="7" fill="#fff"/><circle cx="36" cy="56" r="3" fill="#161335"/><circle cx="50" cy="56" r="3" fill="#161335"/><circle cx="38" cy="80" r="11" fill="#0e0c24"/><circle cx="38" cy="80" r="4" fill="#fff"/><circle cx="104" cy="80" r="11" fill="#0e0c24"/><circle cx="104" cy="80" r="4" fill="#fff"/></svg></div>
+            </div>
+            <!-- dashboard mock -->
+            <div style="position:relative;background:#1e1a45;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+                <span style="font-size:13px;font-weight:700;color:#9d97c4">{{ selName }}</span>
+                <span style="font-size:11px;font-family:'JetBrains Mono',monospace;color:#ff9068">LIVE</span>
+              </div>
+              <sc-for list="{{ listings }}" as="row" hint-placeholder-count="4">
+                <div style="margin-bottom:14px">
+                  <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px"><span style="color:#cfcbe8;font-weight:600">{{ row.store }}</span><span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:{{ row.darkPrice }}">{{ row.priceStr }}</span></div>
+                  <div style="height:8px;background:rgba(255,255,255,.07);border-radius:4px;overflow:hidden"><div style="height:100%;width:{{ row.barPct }}%;background:{{ row.barColor }};border-radius:4px;transition:width .5s ease"></div></div>
+                </div>
+              </sc-for>
+              <div style="margin-top:18px;padding:14px;border-radius:12px;background:rgba(255,107,53,.12);border:1px dashed rgba(255,107,53,.5)">
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:700;color:#ff9068">{{ t.refLabel }}</span><span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:#fff">{{ refStr }}</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- how it works -->
+          <div class="reveal" style="padding:52px 44px;max-width:1180px;margin:0 auto">
+            <h2 style="font-size:32px;font-weight:700;text-align:center;letter-spacing:-.02em;margin:0 0 40px">{{ t.howTitle }}</h2>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+              <div style="background:#1e1a45;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#ff9068;margin-bottom:14px">01</div>
+                <div style="font-size:18px;font-weight:700;margin-bottom:8px">{{ t.s1t }}</div>
+                <div style="font-size:14px;color:#b4afd6;line-height:1.55">{{ t.s1d }}</div>
+              </div>
+              <div style="background:#1e1a45;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#ff9068;margin-bottom:14px">02</div>
+                <div style="font-size:18px;font-weight:700;margin-bottom:8px">{{ t.s2t }}</div>
+                <div style="font-size:14px;color:#b4afd6;line-height:1.55">{{ t.s2d }}</div>
+              </div>
+              <div style="background:#1e1a45;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#ff9068;margin-bottom:14px">03</div>
+                <div style="font-size:18px;font-weight:700;margin-bottom:8px">{{ t.s3t }}</div>
+                <div style="font-size:14px;color:#b4afd6;line-height:1.55">{{ t.s3d }}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- interactive compare dark -->
+          <div class="reveal" style="padding:12px 44px 56px;max-width:1180px;margin:0 auto">
+            <div style="background:#1e1a45;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:36px 40px">
+              <h2 style="font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px">{{ t.compareTitle }}</h2>
+              <p style="font-size:14.5px;color:#b4afd6;margin:0 0 22px">{{ t.compareSub }}</p>
+              <div style="display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="3"><button style="{{ c.styleDark }}" onClick="{{ c.onClick }}">{{ c.label }}</button></sc-for></div>
+              <sc-for list="{{ listings }}" as="row" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:16px;padding:13px 16px;border-radius:12px;margin-bottom:8px;background:{{ row.darkRowBg }};border:1px solid {{ row.darkRowBorder }}">
+                  <div style="width:120px;font-weight:700;font-size:15px">{{ row.store }}</div>
+                  <div style="flex:1;height:26px;background:rgba(255,255,255,.06);border-radius:7px;overflow:hidden"><div style="height:100%;width:{{ row.barPct }}%;background:{{ row.barColor }};border-radius:7px;transition:width .5s ease"></div></div>
+                  <div style="width:60px;font-size:11px;font-weight:700;color:#4ade80">{{ row.tag }}</div>
+                  <div style="width:120px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:{{ row.darkPrice }}">{{ row.priceStr }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- pricing -->
+          <div class="reveal" style="padding:12px 44px 60px;max-width:1180px;margin:0 auto">
+            <h2 style="font-size:32px;font-weight:700;text-align:center;letter-spacing:-.02em;margin:0 0 8px">{{ t.pricingTitle }}</h2>
+            <p style="text-align:center;color:#b4afd6;font-size:15px;margin:0 0 38px">{{ t.pricingSub }}</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start">
+              <div class="lift" style-hover="transform:translateY(-6px)" style="background:#1e1a45;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:30px">
+                <div style="font-weight:700;font-size:17px">{{ t.planFreeName }}</div>
+                <div style="font-size:13px;color:#9d97c4;margin-bottom:16px">{{ t.planFreeD }}</div>
+                <div style="font-size:34px;font-weight:700;margin-bottom:20px">{{ t.planFreePrice }}</div>
+                <div style="font-size:14px;color:#cfcbe8;line-height:2.1">✓ {{ t.featF1 }}<br>✓ {{ t.featF2 }}<br>✓ {{ t.featF3 }}</div>
+              </div>
+              <div class="lift" style-hover="transform:translateY(-6px)" style="background:linear-gradient(160deg,#ff6b35,#e0521f);border-radius:18px;padding:30px;position:relative">
+                <div style="position:absolute;top:-11px;right:24px;background:#161335;color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:100px">{{ t.popular }}</div>
+                <div style="font-weight:700;font-size:17px;color:#fff">{{ t.planProName }}</div>
+                <div style="font-size:13px;color:#ffe3d3;margin-bottom:16px">{{ t.planProD }}</div>
+                <div style="font-size:34px;font-weight:700;margin-bottom:20px;color:#fff">{{ t.planProPrice }}<span style="font-size:15px;font-weight:400">{{ t.mo }}</span></div>
+                <div style="font-size:14px;color:#fff;line-height:2.1">✓ {{ t.featP1 }}<br>✓ {{ t.featP2 }}<br>✓ {{ t.featP3 }}</div>
+              </div>
+              <div class="lift" style-hover="transform:translateY(-6px)" style="background:#1e1a45;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:30px">
+                <div style="font-weight:700;font-size:17px">{{ t.planEntName }}</div>
+                <div style="font-size:13px;color:#9d97c4;margin-bottom:16px">{{ t.planEntD }}</div>
+                <div style="font-size:34px;font-weight:700;margin-bottom:20px">{{ t.planEntPrice }}</div>
+                <div style="font-size:14px;color:#cfcbe8;line-height:2.1">✓ {{ t.featE1 }}<br>✓ {{ t.featE2 }}<br>✓ {{ t.featE3 }}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div style="padding:0 44px 60px;max-width:1180px;margin:0 auto">
+            <div style="border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:52px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(255,107,53,.16),transparent 70%)">
+              <h2 style="font-size:36px;font-weight:700;letter-spacing:-.02em;margin:0 0 12px">{{ t.ctaTitle }}</h2>
+              <p style="font-size:17px;color:#b4afd6;margin:0 0 28px">{{ t.ctaSub }}</p>
+              <button style-hover="filter:brightness(1.1)" style="background:#ff6b35;color:#fff;border:none;padding:15px 34px;border-radius:11px;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit;transition:filter .2s">{{ t.ctaBtn }}</button>
+            </div>
+          </div>
+
+          <!-- footer -->
+          <div style="border-top:1px solid rgba(255,255,255,.08);padding:36px 44px;max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center">
+            <div style="display:flex;align-items:center;gap:9px"><svg width="30" height="23" viewBox="0 0 60 46"><rect x="4" y="14" width="38" height="20" rx="6" fill="#ff6b35"/><path d="M42 18 h8 a6 6 0 0 1 6 6 v10 h-14 z" fill="#ff8555"/><circle cx="18" cy="38" r="6" fill="#161335"/><circle cx="46" cy="38" r="6" fill="#161335"/></svg><span style="font-weight:700;font-size:16px">BaiBuy</span></div>
+            <div style="font-size:13px;color:#9d97c4">{{ t.copyright }}</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p class="dv-next">Try next: "push <a class="dv-oid" href="#1b">1b</a> further with a mascot that reacts to the cheapest price" · "make <a class="dv-oid" href="#1c">1c</a> the primary and add testimonials + FAQ" · "combine <a class="dv-oid" href="#1a">1a</a> layout with <a class="dv-oid" href="#1c">1c</a> dark theme" · "new directions"</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1400,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { lang: 'ru', selected: 'laptop' };
+
+  products() {
+    return [
+      { id:'laptop', short:{ru:'Ноутбук',en:'Laptop',kz:'Ноутбук'}, name:{ru:'Ноутбук HP 250 G9',en:'HP 250 G9 Laptop',kz:'HP 250 G9 ноутбугі'},
+        ref:260000, listings:[{store:'Kaspi',price:289900},{store:'Technodom',price:274500},{store:'Mechta',price:268000},{store:'Alser',price:279000}] },
+      { id:'printer', short:{ru:'Принтер',en:'Printer',kz:'Принтер'}, name:{ru:'Принтер Canon i-SENSYS',en:'Canon i-SENSYS Printer',kz:'Canon i-SENSYS принтері'},
+        ref:84000, listings:[{store:'Kaspi',price:95900},{store:'Technodom',price:89900},{store:'Mechta',price:92400}] },
+      { id:'chair', short:{ru:'Кресло',en:'Chair',kz:'Кресло'}, name:{ru:'Офисное кресло Chairman',en:'Chairman Office Chair',kz:'Chairman кеңсе креслосы'},
+        ref:54000, listings:[{store:'Kaspi',price:64900},{store:'Mechta',price:58900},{store:'Alser',price:61200}] }
+    ];
+  }
+
+  dict() {
+    return {
+      ru: { navHow:'Как работает', navCompare:'Сравнение', navPricing:'Тарифы', navLogin:'Войти', navCta:'Попробовать',
+        eyebrow:'AI-ассистент мониторинга цен',
+        hero1Title:'Находите лучшую цену на любой товар в Казахстане',
+        hero1Sub:'BaiBuy сравнивает цены на площадках и показывает ориентир по госзакупкам — за секунды.',
+        hero2Title:'Просто спросите. BaiBuy найдёт дешевле.',
+        hero2Sub:'Разговорный AI-поиск по всем маркетплейсам Казахстана.',
+        hero3Title:'Цены под контролем. Закупки — прозрачны.',
+        hero3Sub:'Мониторинг цен и сверка с ориентиром госзакупок для команд снабжения.',
+        ctaPrimary:'Начать бесплатно', ctaSecondary:'Смотреть демо',
+        searchPlaceholder:'Например: ноутбук HP 250 G9', searchBtn:'Найти',
+        howTitle:'Как это работает',
+        s1t:'Опишите товар', s1d:'Введите название или вставьте ссылку — AI поймёт.',
+        s2t:'Сравниваем цены', s2d:'Собираем предложения с площадок Казахстана в реальном времени.',
+        s3t:'Экономите', s3d:'Показываем лучшую цену и ориентир по госзакупкам.',
+        compareTitle:'Живое сравнение цен', compareSub:'Выберите товар и посмотрите, где выгоднее.',
+        refLabel:'Ориентир госзакупок', cheapest:'Лучшая цена',
+        pricingTitle:'Тарифы', pricingSub:'Начните бесплатно, растите по мере надобности.',
+        planFreeName:'Старт', planFreePrice:'0 ₸', planFreeD:'для знакомства',
+        planProName:'Бизнес', planProPrice:'9 900 ₸', planProD:'на команду',
+        planEntName:'Команда', planEntPrice:'Договорная', planEntD:'для отделов снабжения', mo:'/мес',
+        featF1:'50 запросов в месяц', featF2:'Сравнение цен', featF3:'1 пользователь',
+        featP1:'Безлимитные запросы', featP2:'Ориентир госзакупок', featP3:'История цен',
+        featE1:'API и интеграции', featE2:'Командный доступ', featE3:'Поддержка 24/7',
+        choose:'Выбрать', popular:'Популярный',
+        ctaTitle:'Готовы покупать умнее?', ctaSub:'Присоединяйтесь к командам снабжения, которые экономят с BaiBuy.', ctaBtn:'Создать аккаунт',
+        footTagline:'AI-ассистент мониторинга цен для Казахстана.', footProduct:'Продукт', footCompany:'Компания', footLegal:'Право',
+        copyright:'© 2026 BaiBuy. Все права защищены.' },
+      en: { navHow:'How it works', navCompare:'Compare', navPricing:'Pricing', navLogin:'Log in', navCta:'Try it',
+        eyebrow:'AI price-monitoring assistant',
+        hero1Title:'Find the best price on any product in Kazakhstan',
+        hero1Sub:'BaiBuy compares prices across marketplaces and shows the government-procurement reference — in seconds.',
+        hero2Title:'Just ask. BaiBuy finds it cheaper.',
+        hero2Sub:'Conversational AI search across every marketplace in Kazakhstan.',
+        hero3Title:'Prices under control. Procurement, transparent.',
+        hero3Sub:'Price monitoring and government-reference checks for procurement teams.',
+        ctaPrimary:'Start free', ctaSecondary:'Watch demo',
+        searchPlaceholder:'e.g. HP 250 G9 laptop', searchBtn:'Search',
+        howTitle:'How it works',
+        s1t:'Describe the product', s1d:'Type a name or paste a link — the AI gets it.',
+        s2t:'We compare prices', s2d:'We pull offers from Kazakhstan marketplaces in real time.',
+        s3t:'You save', s3d:'We show the best price and the procurement reference.',
+        compareTitle:'Live price comparison', compareSub:'Pick a product and see where it is cheaper.',
+        refLabel:'Procurement reference', cheapest:'Best price',
+        pricingTitle:'Pricing', pricingSub:'Start free, grow as you need.',
+        planFreeName:'Start', planFreePrice:'₸0', planFreeD:'to get going',
+        planProName:'Business', planProPrice:'₸9,900', planProD:'per team', 
+        planEntName:'Team', planEntPrice:'Custom', planEntD:'for procurement depts', mo:'/mo',
+        featF1:'50 queries / month', featF2:'Price comparison', featF3:'1 user',
+        featP1:'Unlimited queries', featP2:'Procurement reference', featP3:'Price history',
+        featE1:'API & integrations', featE2:'Team access', featE3:'24/7 support',
+        choose:'Choose', popular:'Popular',
+        ctaTitle:'Ready to buy smarter?', ctaSub:'Join procurement teams saving with BaiBuy.', ctaBtn:'Create account',
+        footTagline:'AI price-monitoring assistant for Kazakhstan.', footProduct:'Product', footCompany:'Company', footLegal:'Legal',
+        copyright:'© 2026 BaiBuy. All rights reserved.' },
+      kz: { navHow:'Қалай жұмыс істейді', navCompare:'Салыстыру', navPricing:'Тарифтер', navLogin:'Кіру', navCta:'Байқап көру',
+        eyebrow:'Баға мониторингінің AI-көмекшісі',
+        hero1Title:'Қазақстандағы кез келген тауардың ең тиімді бағасын табыңыз',
+        hero1Sub:'BaiBuy алаңдардағы бағаларды салыстырып, мемсатып алу бағдарын көрсетеді — секундта.',
+        hero2Title:'Жай сұраңыз. BaiBuy арзанырақ табады.',
+        hero2Sub:'Қазақстанның барлық маркетплейстері бойынша әңгімелесу AI-іздеуі.',
+        hero3Title:'Бағалар бақылауда. Сатып алу — ашық.',
+        hero3Sub:'Жабдықтау командалары үшін баға мониторингі және мемсатып алу бағдарымен салыстыру.',
+        ctaPrimary:'Тегін бастау', ctaSecondary:'Демо көру',
+        searchPlaceholder:'Мысалы: HP 250 G9 ноутбугі', searchBtn:'Іздеу',
+        howTitle:'Қалай жұмыс істейді',
+        s1t:'Тауарды сипаттаңыз', s1d:'Атауын жазыңыз немесе сілтеме қойыңыз — AI түсінеді.',
+        s2t:'Бағаларды салыстырамыз', s2d:'Қазақстан алаңдарынан ұсыныстарды нақты уақытта жинаймыз.',
+        s3t:'Үнемдейсіз', s3d:'Ең тиімді баға мен мемсатып алу бағдарын көрсетеміз.',
+        compareTitle:'Бағаны нақты салыстыру', compareSub:'Тауарды таңдап, қайда тиімді екенін көріңіз.',
+        refLabel:'Мемсатып алу бағдары', cheapest:'Ең тиімді баға',
+        pricingTitle:'Тарифтер', pricingSub:'Тегін бастаңыз, қажетінше өсіңіз.',
+        planFreeName:'Бастау', planFreePrice:'0 ₸', planFreeD:'танысу үшін',
+        planProName:'Бизнес', planProPrice:'9 900 ₸', planProD:'командаға',
+        planEntName:'Команда', planEntPrice:'Келісімді', planEntD:'жабдықтау бөлімдері үшін', mo:'/айына',
+        featF1:'Айына 50 сұраныс', featF2:'Баға салыстыру', featF3:'1 қолданушы',
+        featP1:'Шексіз сұраныстар', featP2:'Мемсатып алу бағдары', featP3:'Баға тарихы',
+        featE1:'API және интеграциялар', featE2:'Командалық қатынау', featE3:'24/7 қолдау',
+        choose:'Таңдау', popular:'Танымал',
+        ctaTitle:'Ақылмен сатып алуға дайынсыз ба?', ctaSub:'BaiBuy-мен үнемдейтін жабдықтау командаларына қосылыңыз.', ctaBtn:'Аккаунт жасау',
+        footTagline:'Қазақстанға арналған баға мониторингінің AI-көмекшісі.', footProduct:'Өнім', footCompany:'Компания', footLegal:'Құқық',
+        copyright:'© 2026 BaiBuy. Барлық құқықтар қорғалған.' }
+    };
+  }
+
+  langStyle(active) {
+    return { padding:'5px 9px', borderRadius:'7px', fontSize:'12px', fontWeight:700, cursor:'pointer', fontFamily:'inherit',
+      transition:'all .2s',
+      background: active ? '#ff6b35' : 'transparent', color: active ? '#fff' : 'inherit',
+      border: active ? '1px solid #ff6b35' : '1px solid rgba(128,128,128,.35)', opacity: active ? 1 : .7 };
+  }
+  chipBase(active) {
+    return { padding:'10px 18px', borderRadius:'10px', fontSize:'14px', fontWeight:700, cursor:'pointer', fontFamily:'inherit', transition:'all .2s' };
+  }
+
+  componentDidMount() {
+    const io = new IntersectionObserver((es) => {
+      es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.12 });
+    setTimeout(() => { document.querySelectorAll('.reveal').forEach(el => io.observe(el)); }, 60);
+    this._io = io;
+  }
+  componentWillUnmount() { if (this._io) this._io.disconnect(); }
+
+  renderVals() {
+    const { lang, selected } = this.state;
+    const t = this.dict()[lang];
+    const products = this.products();
+    const fmt = n => n.toLocaleString('ru-RU') + ' ₸';
+
+    const langs = ['ru','en','kz'].map(code => ({
+      code, label: code.toUpperCase(),
+      onClick: () => this.setState({ lang: code }),
+      style: this.langStyle(code === lang)
+    }));
+
+    const chips = products.map(p => {
+      const active = p.id === selected;
+      return {
+        id: p.id, label: p.short[lang],
+        onClick: () => this.setState({ selected: p.id }),
+        style: { ...this.chipBase(active), background: active ? '#241f52' : '#fff', color: active ? '#fff' : '#4a4658', border: active ? '1px solid #241f52' : '1px solid rgba(26,22,38,.15)' },
+        stylePill: { ...this.chipBase(active), borderRadius:'100px', background: active ? '#ff6b35' : '#fff', color: active ? '#fff' : '#7a5c48', border: active ? '2px solid #ff6b35' : '2px solid #ffe3d3' },
+        styleDark: { ...this.chipBase(active), background: active ? '#ff6b35' : 'rgba(255,255,255,.06)', color: active ? '#fff' : '#cfcbe8', border: active ? '1px solid #ff6b35' : '1px solid rgba(255,255,255,.14)' }
+      };
+    });
+
+    const prod = products.find(p => p.id === selected);
+    const sorted = [...prod.listings].sort((a,b) => a.price - b.price);
+    const min = sorted[0].price;
+    const max = sorted[sorted.length - 1].price;
+    const listings = sorted.map(l => {
+      const cheap = l.price === min;
+      return {
+        store: l.store, priceStr: fmt(l.price), barPct: Math.round(l.price / max * 100),
+        isCheapest: cheap, tag: cheap ? t.cheapest.split(' ')[0] : '',
+        barColor: cheap ? '#ff6b35' : 'rgba(36,31,82,.28)',
+        rowBg: cheap ? 'rgba(255,107,53,.08)' : '#faf8f4', rowBorder: cheap ? 'rgba(255,107,53,.4)' : 'rgba(26,22,38,.07)',
+        rowBgWarm: cheap ? '#fff' : '#fffaf5', rowBorderWarm: cheap ? '#ff6b35' : '#ffe3d3',
+        darkRowBg: cheap ? 'rgba(255,107,53,.14)' : 'rgba(255,255,255,.03)', darkRowBorder: cheap ? 'rgba(255,107,53,.5)' : 'rgba(255,255,255,.08)',
+        darkPrice: cheap ? '#ff9068' : '#eceaf6'
+      };
+    });
+
+    return { t, lang, langs, chips, listings, selName: prod.name[lang], refStr: fmt(prod.ref) };
+  }
+}
+</script>
+</body>
+</html>
